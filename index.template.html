@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <meta name="description" content="Минималистичный калькулятор на React со светлой и тёмной темами." />
+    <title>Счёт — калькулятор</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const apply = (theme) => {
+          root.dataset.theme = theme;
+          if (meta) meta.content = theme === "dark" ? "#171916" : "#f6f4ef";
+        };
+        try {
+          const saved = localStorage.getItem("schet-theme-v2");
+          if (saved === "dark" || saved === "light") return apply(saved);
+        } catch {
+          /* Storage can be unavailable in private contexts. */
+        }
+        apply(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      })();
+    </script>
+    <style>
+      <!-- STYLES -->
+    </style>
+  </head>
+  <body>
+    <div id="root"><main class="boot-fallback"><span class="brand-mark">s.</span><p>Запускаю калькулятор…</p><small>Если этот экран не сменится, ниже появится причина ошибки.</small></main></div>
+    <noscript>
+      <style>.boot-fallback{display:none}</style>
+      <main class="boot-fallback boot-noscript"><strong>Нужен JavaScript</strong><p>Включите его в настройках браузера, и калькулятор сразу запустится.</p></main>
+    </noscript>
+    <script>
+      (() => {
+        const root = document.getElementById("root");
+        const showError = (message) => {
+          if (!root || root.querySelector(".stage")) return;
+          root.innerHTML = "";
+          const panel = document.createElement("main");
+          panel.className = "boot-fallback boot-error";
+          const heading = document.createElement("strong");
+          heading.textContent = "Не удалось запустить калькулятор";
+          const detail = document.createElement("code");
+          detail.textContent = message || "Неизвестная ошибка JavaScript";
+          panel.append(heading, detail);
+          root.append(panel);
+        };
+        window.addEventListener("error", (event) => showError(event.message));
+        window.addEventListener("unhandledrejection", (event) => showError(String(event.reason)));
+      })();
+    </script>
+    <script>
+      <!-- REACT_APP -->
+    </script>
+  </body>
+</html>
